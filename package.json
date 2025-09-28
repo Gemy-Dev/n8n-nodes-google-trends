@@ -1,0 +1,49 @@
+{
+  "name": "n8n-nodes-google-trends",
+  "version": "1.0.0",
+  "description": "Google Trends node for n8n",
+  "license": "MIT",
+  "homepage": "https://n8n.io",
+  "author": {
+    "name": "n8n",
+    "email": "info@n8n.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/n8n-io/n8n-nodes-google-trends.git"
+  },
+  "main": "dist/nodes/GoogleTrends.node.js",
+  "scripts": {
+    "build": "tsc && npm run copy-icons",
+    "copy-icons": "copyfiles -f ./nodes/GoogleTrends.svg ./dist/nodes/",
+    "dev": "tsc --watch",
+    "test": "node test.js",
+    "test:comprehensive": "node comprehensive-test.js",
+    "demo": "node demo.js",
+    "format": "prettier nodes credentials --write",
+    "lint": "eslint nodes credentials package.json",
+    "lintfix": "eslint nodes credentials package.json --fix",
+    "prepublishOnly": "npm run build && npm run lint -s"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/GoogleTrends.node.js"
+    ]
+  },
+  "dependencies": {
+    "google-trends-api": "^4.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.17",
+    "typescript": "^5.1.6",
+    "copyfiles": "^2.4.1",
+    "n8n-workflow": "^1.110.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

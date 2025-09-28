@@ -1,0 +1,43 @@
+{
+  "name": "Google Trends Example",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f1b1c1a1-1111-1111-1111-111111111111",
+      "name": "Start",
+      "type": "n8n-nodes-base.start",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "operation": "interestOverTime",
+        "keyword": "bitcoin, ethereum, cryptocurrency",
+        "geo": "US",
+        "category": 0
+      },
+      "id": "f2b2c2a2-2222-2222-2222-222222222222",
+      "name": "Google Trends",
+      "type": "n8n-nodes-google-trends.googleTrends",
+      "typeVersion": 1,
+      "position": [440, 300]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Google Trends",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "createdAt": "2025-09-27T00:00:00.000Z",
+  "updatedAt": "2025-09-27T00:00:00.000Z"
+}
